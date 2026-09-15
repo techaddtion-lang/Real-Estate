@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@clerk/nextjs": "^6.35.0",
+    "firebase": "^12.5.0",
     "mongodb": "^7.0.0",
     "mongoose": "^8.19.3",
     "next": "16.0.1",

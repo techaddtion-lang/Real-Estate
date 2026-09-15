@@ -1,21 +1,23 @@
 'use client';
 
-import { useState } from 'react';
 
-//import { app } from '../../firebase';
 
 // import {
 //   getStorage,
 //   ref,
 //   uploadBytesResumable,
 //   getDownloadURL,
-// } from 'firebase/storage';
+// } from 'firebase/storage'
 
-import { useUser } from '@clerk/nextjs';
+import { useState } from 'react';
+
+//import { useUser } from '@clerk/nextjs';
 import { useRouter } from 'next/navigation';
+ 
 
+import {app } from '../../firebase'
 export default function CreateListing() {
-  const { isSignedIn, user, isLoaded } = useUser();
+  //const { isSignedIn, user, isLoaded } = useUser();
   const [files, setFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [imageUploadError, setImageUploadError] = useState(false);
@@ -38,7 +40,8 @@ export default function CreateListing() {
   });
 
   console.log(formData);
-
+ 
+   
   const handleImageSubmit = (e) => {
     if (files.length > 0 && files.length + formData.imageUrls.length < 7) {
       setUploading(true);
@@ -46,6 +49,7 @@ export default function CreateListing() {
       const promises = [];
       for (let i = 0; i < files.length; i++) {
         promises.push(storeImage(files[i]));
+        
       }
       Promise.all(promises)
         .then((urls) => {
@@ -158,18 +162,18 @@ export default function CreateListing() {
     }
   };
 
-  if (!isLoaded) {
-    return (
-      <h1 className='text-center text-xl my-7 font-semibold'>Loading...</h1>
-    );
-  }
-  if (!isSignedIn) {
-    return (
-      <h1 className='text-center text-xl my-7 font-semibold'>
-        You are not authorized to view this page
-      </h1>
-    );
-  }
+  // if (!isLoaded) {
+  //   return (
+  //     <h1 className='text-center text-xl my-7 font-semibold'>Loading...</h1>
+  //   );
+  // }
+  // if (!isSignedIn) {
+  //   return (
+  //     <h1 className='text-center text-xl my-7 font-semibold'>
+  //       You are not authorized to view this page
+  //     </h1>
+  //   );
+  // }
 
 
   return (
